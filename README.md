@@ -1,6 +1,6 @@
 # Two-base Block Complexity and Separation of Multiplicative Rays
 
-AMI research report, v1.0 (2026-12-17)
+AMI research report, v1.0.1 (2026-12-17)
 
 ## Abstract
 
