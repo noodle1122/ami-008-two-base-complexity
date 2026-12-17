@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\emergencystretch}{4em}
+\title{Two-base block complexity and separation of multiplicative rays}
+
+\author{Research project: Attention Mathematics Research Institute}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+Research report v1.0. AI-led mathematical work; not externally peer reviewed. Zhang Xun: project initiator and maintainer, not a mathematical author.
+
+\section{Abstract}
+
+Let $r$ and $s$ be multiplicatively independent integers greater than one. For an irrational real number $\xi$, write $p_r(n)$ and $p_s(n)$ for the counts of distinct length-$n$ blocks in its expansions. We show that the sum divided by $n$ has infinite upper limit for every irrational $\xi$. If that ratio is bounded along any unbounded subsequence, then $\xi$ must be Liouville. Hence for non-Liouville irrationals the ratio tends to infinity. The proof uses a more general separation theorem for different multiplicative classes of low-complexity series, with a single-scale rational approximation conclusion in which the height budget is chosen before the requested accuracy.
+
+\section{Introduction and comparison}
+
+Bugeaud and Kim, \href{https://aif.centre-mersenne.org/articles/10.5802/aif.3134/}{On the expansions of real numbers in two integer bases}, Theorem 1.3, prove that $p_r(n)+p_s(n)-2n$ tends to infinity for all irrational numbers in this setting. Their result is an additive lower statement at all sufficiently large lengths. An infinite upper limit for the ratio is different; it does not give the missing lower limit for all Liouville numbers. The question and earlier context are also discussed in \href{https://staff.dc.uba.ar/becher/aa/Bugeaud2012.pdf#page=235}{Bugeaud, Distribution Modulo One and Diophantine Approximation, Problem 10.21}. No priority conclusion is drawn from this comparison.
+
+The sums here count blocks in the two individual words, not just blocks in one synchronized pair word. If $p_{\rm pair}(n)$ counts blocks of aligned digit pairs, then $\max(p_r(n),p_s(n))\le p_{\rm pair}(n)\le p_r(n)p_s(n)$, so ratio divergence of the sum implies corresponding divergence of the paired count; no sharp paired-complexity estimate or separate superlinear bound for either base is claimed. It is not necessary that the bases be coprime.
+
+\href{https://arxiv.org/abs/2612.09007v1}{Becher, Bugeaud and Lew Deveali, arXiv:2612.09007v1} concern such questions as zero entropy in one base and normality in other independent bases, and Liouville normality within some Cantor sets. Zero entropy does not mean a linear block bound on the same sequence of lengths in two bases, so it does not decide the sparse-subsequence assertion below.
+
+\section{1. Statement}
+
+Fix a number field $L$, a place $v$, and nonzero $\alpha_1,\ldots,\alpha_m\in L$ with $|\alpha_j|_v<1$. Absolute values are normalized by the product formula of $L$. For each $j$ allow a different one-sided infinite word $w^{(j)}$ over a finite alphabet and a polynomial $P_{j,x}(X)\in L[X]$ for each of its letters. Set
+\[
+ F_j=\sum_{i\ge0} P_{j,w^{(j)}_i}(i)\alpha_j^i \quad\text{in }L_v.
+\]
+Put $j\sim k$ if $\alpha_j^a=\alpha_k^b$ for some positive integers $a,b$. This is an equivalence relation; write $F_G=\sum_{j\in G}F_j$ for a class $G$. Denote the number of different length-$n$ factors of word $j$ by $p_j(n)$.
+
+Separation theorem. Suppose $\Theta=\sum_j F_j\in L$ and $p_j(n)\le Cn$ for every $j$ at all sufficiently large $n$. Then every $F_G$ belongs to $L$. More generally, if the sum is algebraic, each $F_G$ is algebraic: use the field generated also by the sum with its indicated place. Thus algebraic-coefficient linear relations modulo algebraic numbers split by multiplicative class. The words need not generate a common low-complexity product word.
+
+Single-scale assertion. Even if the simultaneous condition $p_j(n)\le Cn$ holds only along an unbounded set $\mathcal N$, there is a finite $B\ge1$ depending only on the data and $C$, not on $A$, such that for each prescribed $A>0$ and all sufficiently large $n\in\mathcal N$ there are $\xi_{G,n}\in L$ with
+\[
+ h(\xi_{G,n})\le B n,\qquad
+ |F_G-\xi_{G,n}|_v\le \exp(-A n)
+ \quad\text{for every class }G . \tag{1}
+\]
+The threshold in $n$ may depend on $A$. Here $h(x)=\sum_p\log^+|x|_p$ is absolute logarithmic height. The coefficients of the polynomials, bases, number of words and field are fixed. This is not a uniform estimate in those parameters.
+
+To get separation, take $\mathcal N$ cofinite and $A=5B$. By (1), successive approximants differ by a quantity of log modulus at most $-5Bn+O(1)$ and height at most $B(2n+1)+O(1)$. A nonzero difference is impossible since $\log|x|_v\ge-h(x)$. Thus the approximants eventually stabilize, proving the assertion. Bounded multiplicative gaps of good scales would also suffice, with a larger $A$. Nothing in this step treats arbitrary sparse good scales as cofinite.
+
+\section{2. Working at a bad sequence of scales}
+
+We prove (1) by contradiction, with constants specified below. On a hypothetical infinite set of bad scales fix a nonprincipal ultrafilter $\mathcal U$; statements about sequences hold on a set in $\mathcal U$. One may read ``a.e.'' in this proof only in that sense. This device makes all finite lists of relations coherent; it is not an assertion about probability. Every finite intersection of such sets is infinite.
+
+Use the field $\mathcal L$ of sequences in $L$ of height $O(n)$, identified when equal a.e.; a sequence nonzero a.e. has an inverse of the same height bound. Let $k$ be its subfield of sequences of height $o(n)$ in the ultralimit. Put
+\[
+ \bar h(X)=\lim_{\mathcal U} h(X_n)/n,\quad
+ \omega_p(X)=\lim_{\mathcal U}\log|X_n|_p/n \quad(X\ne0),
+ \qquad \omega_p(0)=-\infty .
+\]
+Logarithmic weights are finite on nonzero elements, additive on products, zero on $k^\times$, and the weight of a sum is at most the maximum. On other sequences in the completion at $v$ we use the same extended log limit for upper bounds, allowing $-\infty$. All applications below to a finite list of rows concern fixed finite dimension before the ultralimit.
+
+Take a fixed finite set $S$ containing $v$, the infinite places, all places at which any $\alpha_j$ is not a unit, and any places of nonintegrality of $\Theta$ or the fixed coefficients. For a sequence of $S$-units $u\in\mathcal L$ put
+\[
+ \mathrm w(u)=(\omega_p(u))_{p\in S},\qquad
+ \sum_{p\in S}\omega_p(u)=0,\quad
+ \bar h(u)=\sum_{p\in S}\max(0,\omega_p(u)).
+\]
+Thus two such sequences with the same vector differ by a factor in $k^\times$.
+
+Small-coefficient estimate. If $X_1,\ldots,X_b\in\mathcal L$ are sequences of $S$-integers, independent over $k$, then for each $p\in S$ take any basis $X_{p,1},\ldots,X_{p,b}$ over $k$ of their $k$-span. We have
+\[
+ \sum_{p\in S}\sum_{i=1}^b \omega_p(X_{p,i})\ \ge\ 0 . \tag{2}
+\]
+
+For independence and forms over the fixed field $L$ this follows from \href{https://arxiv.org/pdf/0907.2098}{Schlickewei's Subspace Theorem, Bilu Theorem 2.5}. A strict negative sum gives a product exponentially small in $n$ a.e., whereas the logarithmic projective height is $O(n)$. The theorem's finite list of proper subspaces forces one fixed relation a.e., a contradiction. Dimension one follows from the product formula.
+
+For clarity we derive the moving-coefficient version. Take the finite list of entries of the basis change matrices. Let $A_t\subset k$ be the $L$-span of all monomials of degree at most $t$ in this list, including 1. Write $a_t=\dim_L A_t$. This grows at most polynomially, so $\liminf a_{t+1}/a_t=1$. Fix $t$, and take as coordinates $gX_i$ for $g$ in an $L$-basis of $A_{t+1}$ and $1\le i\le b$. They are independent over $L$. Multiply the whole list by an ordinary nonzero integer sequence of height $o(n)$ to make it $S$-integral. This is possible because each of finitely many $g$ has height $o(n)$: the norm of its denominator ideal clears its finite denominators and has log size at most $[L:\mathbb Q]h(g)$. This common factor affects no weight.
+
+At $p$ use the forms with values $h' X_{p,i}$ (times the same common factor), for $h'$ in an $L$-basis of $A_t$. These are fixed $L$-linear forms on the enlarged list, by multiplication in $k$, and they are independent over $L$ by independence of the $X_{p,i}$ over $k$. Extend them by coordinate forms to a basis. All extra rows have weights bounded above by a fixed constant $C_0$ independent of $t$, since nonzero small coefficients have zero weight. The fixed-field case gives
+\[
+ 0\le a_t\sum_{p,i}\omega_p(X_{p,i})+
+          |S|b(a_{t+1}-a_t)C_0 .
+\]
+Divide by $a_t$ and take a subsequence with ratio tending to 1. This proves (2) with no moving-target theorem assumed.
+
+\section{3. The Laurent algebra}
+
+Let $\Gamma\subset\mathbb R^S$ be the additive group of vectors of the $S$-unit sequences of height $O(n)$. Any finitely generated subgroup is free abelian; choose actual unit lifts of a basis and write $t^e$ for the resulting monomials, $e\in\mathbb Z^r$.
+
+Distinct exponent vectors give monomials linearly independent over $k$. Indeed in a shortest dependence, take all except the last as independent coordinates, and at every $p\in S$ replace one coordinate of greatest weight by the last monomial. These are bases over $k$ because the coefficients in a shortest dependence are all nonzero. The starting sum in (2) is zero. Its change is minus the sum over $p$ of the maximum weights in the first list, since the last is a unit. If the first list has at least two elements, the sum of maxima is strictly positive: the weight vectors are different and all have total zero. This contradicts (2). A two-term dependence is impossible by distinctness of the vectors. Thus these lifts generate an actual Laurent polynomial algebra over $k$.
+
+Write $\mathcal K$ for the field generated over $k$ by all such $S$-units in $\mathcal L$. Every finite list of witnesses from this field uses only finitely many lifts in some finite-rank subgroup. Unit sequences with equal weight vectors differ only by elements of $k^\times$, so one can collect Laurent coefficients by vector without ambiguity up to nonzero small factors.
+
+Cancellation for an independent dictionary. Suppose $Z_1,\ldots,Z_b$ are $S$-integers independent over $\mathcal K$, with $\sum_i\bar h(Z_i)\le H$. Then for any nonzero Laurent combination $Q=\sum_{i,e} c_{i,e}t^e Z_i$, with terms collected and $c_{i,e}\in k^\times$, we have
+\[
+ \max_{i,e} \omega_v(t^e Z_i)\le \omega_v(Q)+H. \tag{3}
+\]
+Take all $t^e Z_i$ for $e$ in the box $E=[-T,T]^r\cap\mathbb Z^r$ as coordinates. They are independent over $k$ by the two independence statements above. The initial sum over $S$ is at most $|E|H$. Choose a maximal-weight term of $Q$ at $v$ breaking ties by the lexicographically greatest $(e,i)$. At $v$, for each $g$ with $g+\operatorname{supp}Q\subset E$ (support in exponent space), replace the corresponding translated leading row by $t^g Q$. Order coordinates by their weights at $v$ and then lexicographically. The replacements are triangular with nonzero diagonal since both comparisons are translation invariant. They save $\max_{i,e}\omega_v(t^e Z_i)-\omega_v(Q)$ per row. Use (2) with these bases, divide by $|E|$ and let $T\to\infty$: the proportion of eligible translations tends to 1. This proves (3), also for rank zero with a singleton box.
+
+
+\section{4. Bounding the width of a fundamental relation}
+
+Let $Y_1,\ldots,Y_a$ be a dictionary of $S$-integers, not all zero, with $\sum_i\bar h(Y_i)\le H$. Choose a maximal $\mathcal K$-independent sublist $Z_1,\ldots,Z_b$. After adjoining a finite list of lifts as in \S{}3, there exists a common nonzero Laurent denominator $D$ and representations
+\[
+ D Y_i=\sum_j A_{ij}Z_j. \tag{4}
+\]
+The point is that every monomial occurring in $D$ or any $A_{ij}$ can be required to have vector of sup norm at most $3aH$, irrespective of the number and size of shifts used to find the dependences. The coefficients are in $k$. We give the proof.
+
+Work in a fixed finite Laurent ring over $k$ large enough to express one dependence for each dependent entry on the independent sublist. Each nonzero dependent entry together with the actually used independent entries makes a minimal dependent set $I$. In this ring choose a relation
+\[
+ \sum_{i\in I} P_i Y_i=0
+\]
+with the Laurent polynomials $P_i$ having no common nonunit factor. All relations in the same ring on this set are Laurent-polynomial multiples of this one. Indeed the rank is $|I|-1$ over the fraction field since the independent sublist stays independent; clearing a reduced fraction that multiplies the row to another polynomial row would require its denominator to divide every entry. This uses unique factorization over a field. We do not need irreducibility to persist on enlarging the subgroup.
+
+For the exponent box $E$ of \S{}3 take the full list of rows $t^e Y_i$ with $e\in E,\ i\in I$. Let $\mathcal J$ consist of translations $g$ placing the union of the supports of all $P_i$ inside $E$. The exact $k$-linear relation space of these rows has as basis the $|\mathcal J|$ translated relations $t^g(P_i)_i$. To see spanning, in a multiple $R(P_i)_i$ supported in $E$ the exponent of each monomial of $R$ belongs to $\mathcal J$: in each coordinate the maximal and minimal exponents of a product are sums of the respective extrema, by regarding all remaining variables as coefficients over a domain. This excludes cancellation of all extreme slices. Independence follows by multiplication in a domain.
+
+At each $p\in S$ choose the largest-weight term $t^eY_i$ among the supports of the relation, with lexicographically greatest tie-break; write
+\[
+ \xi_p=\max_{i\in I,\ e\in\operatorname{supp}P_i}
+                       \omega_p(t^eY_i).
+\]
+Delete its translated pivots for every $g\in\mathcal J$. The remaining rows form a $k$-basis of the same space: the deleted columns of the translated relations form a triangular invertible minor by the weight order at $p$, and the number deleted is the exact rank deficiency just proved. Different places can delete different pivots. Apply (2) with one of the remaining bases of actual $S$-integer rows as the reference basis and all the indicated placewise bases as the comparison lists. The initial sum over the full list is $|E|\sum_{i\in I,p\in S}\omega_p(Y_i)$ since monomial weights sum to zero. The total deleted weight is $|\mathcal J|\sum_p\xi_p$, again because each translation adds a vector with sum zero. Dividing and letting $T\to\infty$ gives
+\[
+ \sum_{p\in S}\xi_p\le\sum_{i\in I,p\in S}\omega_p(Y_i)\le H. \tag{5}
+\]
+For each term $t^eY_i$ we also have $\sum_{p\in S}\omega_p(t^eY_i)\ge0$ by integrality off $S$. Thus its nonnegative deficits from the maxima $\xi_p$ sum to at most $H$. The weights of any two terms differ at each place by at most $H$. Removing the two dictionary factors costs at most $2H$ more. Multiplying the row by the inverse of any one monomial in its support now makes every monomial vector of every $P_i$ bounded in sup norm by $3H$.
+
+Take as $D$ the product of the resulting pivot polynomials (the coefficients of the dependent entry, one per nonzero dependent entry). An empty product means 1. Solve each relation for its dependent entry and multiply by $D$ to obtain (4), using $D$ itself for the independent entries and zero rows for zero entries. At most $a$ normalized factors occur in any product. This proves the width bound.
+
+We will use the following height observation repeatedly. A finite sum of $k$-multiples of products of $S$-units and $S$-integers has zero normalized positive height contribution off $S$: bound there by the sum of positive contributions of the finitely many small coefficients, which is $o(n)$ before normalization. Thus a uniform upper bound $R$ on the log weights at each $p\in S$ of each term gives $\bar h\le |S|\max(0,R)$ for the sum. The number of terms may depend on fixed auxiliary parameters because one first takes the scale ultralimit for that finite list. In particular $\bar h(D)\le3|S|aH$ and $|\omega_v(D)|\le3|S|aH$.
+
+\section{5. The dictionary at a good scale}
+
+We detail why the size $a$ and normalized height budget $H$ can be bounded before choosing a large multiplier $K$ of the scale. Fix an arbitrary integer $K\ge1$ and consider prefixes of length $Kn$ in each of our words. The following constructions on the ultrafilter are needed only for these finite prefixes.
+
+For each word, choose an order $m_n\in[\lfloor n/2\rfloor,n)$ with $p_j(m_n+1)-p_j(m_n)\le3C$. In the graph of length-$m_n$ factors and their one-letter overlaps, use length-$(m_n+1)$ factors as edges and their first letters as labels. Mark the initial vertex and those not of indegree and outdegree both one. There are a bounded number of marks since outdegrees are positive, only the initial vertex can have indegree zero, and the edge minus vertex count is bounded. Compress chains between consecutive marks to arrows with lengths at most $Cn+1$, a bounded number of arrow words. Every edge occurs in the actual walk; a chain entering an unmarked cycle would force an extra incoming edge on the cycle. These bounds depend only on $C$, not on $K$ or the ultrafilter.
+
+Fix the finite graph pattern a.e. Classify each arrow according as its length divided by $n$ has positive ultralimit or zero. Call the latter short. Each cyclic strongly connected component of the short-arrow graph is a simple directed cycle: two distinct outgoing arrows remaining in that component would give two closed walks from the same mark with lengths $d_1,d_2=o(n)$. Each walk repeated forever would read a periodic sequence sharing the same initial $m_n$-word. Since $d_1+d_2\le m_n$ a.e., both next letters must agree, using the positions $m_n-d_1$, $m_n-d_1-d_2$, $m_n-d_2$ in that word. But distinct outgoing first edges append distinct letters. This proves the claim. It uses only overlaps, not actual infinite repetition in the language.
+
+Consequently a prefix of length $Kn$ parses into a bounded list of arrows, powers of short cycles in a bounded number of possible phases, and at most one last partial arrow. The list length may depend on $K$ and the smallest positive limiting length ratio, but the number of dictionary types is bounded only in terms of $C$ (and the fixed alphabets). Indeed long arrows occur boundedly many times in such a prefix; between them the short-component graph is acyclic after contracting its directed cycles. For ultrafilter purposes fix the number and order of the pieces a.e. The argument is also described in [14 \S{}4](https://aif.centre-mersenne.org/articles/10.5802/aif.3134/).
+
+For word $j$ put
+\[
+ G_U(X)=\sum_{i<|U|} P_{j,U_i}(X+i)\alpha_j^i,\qquad
+ G_{UV}(X)=G_U(X)+\alpha_j^{|U|} G_V(X+|U|).
+\]
+Use as entries the coefficients of $G_U$ for each arrow and the terminal partial arrow. They are $S$-integers of logarithmic height $\le |U|h(\alpha_j)+O(\log(|U|+2))$, by the prefix-power expansion. For each short cycle $W$ of length $d>0$, in each needed starting phase, use the coefficients of
+\[
+ A_W=(I-\alpha_j^d E_d)^{-1}G_W,\qquad E_d f(X)=f(X+d).
+\]
+This is a polynomial of the same degree bound, since the matrix in the monomial basis is triangular with diagonal $1-\alpha_j^d\ne0$. Its coefficients have height $O(d+\log(d+2))=o(n)$ by the fixed-size triangular system. The exact identity $G_{W^s}(X)=A_W(X)-\alpha_j^{sd}A_W(X+sd)$ accounts for every repetition. A common nonzero rational integer $\Delta$ of height $o(n)$ clears all extra denominators outside $S$ by the denominator-ideal argument in \S{}2.
+
+Multiply all entries and $\Theta$ by $\Delta$; include $\Delta$ itself. This gives an $S$-integer dictionary $Y_i$ with $a\le a_0$ and $\sum_i\bar h(Y_i)\le H$ for fixed finite $a_0,H\ge1$ independent of $K$ and of the bad subsequence. Indeed the arrow counts and the number of cycle phases are bounded in terms of $C$, and every arrow or partial arrow has length at most $Cn+1$. The partial arrow may depend on $K$ but obeys the same bound. The scaled partial sum of each word to length $Kn$ is exactly a sum of terms
+\[
+ c\,\alpha_j^e Y_i,\qquad 0\le e\le Kn,\quad c\in k, \tag{6}
+\]
+using the prefix positions for the shifts. The powers of these integer positions from evaluating the polynomials have height $O(\log(Kn+2))=o(n)$, as required. There are only finitely many terms on the ultrafilter. No estimate proportional to this number will be used.
+
+
+\section{6. Separating the rays}
+
+Put $\mathrm v_j=(\log|\alpha_j|_p)_{p\in S}$ and $\lambda=\min_j(-\log|\alpha_j|_v)>0$. Two vectors $\mathrm v_j,\mathrm v_l$ lie on the same ray from the origin exactly when $j\sim l$. Indeed an irrational ratio would produce infinitely many distinct integer linear combinations with bounded sup norm. Their corresponding $S$-units in $L$ would have bounded height, impossible by Northcott. A rational ratio gives a quotient of powers with zero height, hence a root of unity (or use Northcott on all its powers), removed by taking a further positive power. All vectors have negative $v$-coordinate.
+
+Choose $U=3a_0 H$. In $\mathbb R^S$ with the sup norm, the closed $U$-neighborhoods of any two different rays meet only in a bounded set. Otherwise divide an unbounded intersection sequence by its norm and take a limit on the unit sphere to obtain a common direction. Fix $R\ge U$ containing all such intersections in the closed ball $\mathcal B=\{\|g\|_\infty\le R\}$. These choices are independent of $K$. A valid height constant in (1) is
+\[
+ B=1+|S|(R+H+U).
+\]
+Given $A>0$, take $K$ so large that
+\[
+ K\lambda>|S|U+R+2H+1,\qquad
+ K\lambda>2|S|U+A+H+1.
+ \tag{7}
+\]
+These are the constants used to suppose (1) fails on the bad scales of \S{}2.
+
+Apply \S{}4 to the dictionary of \S{}5 and multiply the exact expansion for the total discrepancy by $D$:
+\[
+ Q=D\Delta\left(\Theta-\sum_j F_j^{[Kn]}\right),
+ \qquad F_j^{[Kn]}=\sum_{i<Kn}P_{j,w_i^{(j)}}(i)\alpha_j^i .
+\]
+Using (4) and (6) express this as a Laurent combination of the independent $Z_i$. Enlarge the finite subgroup of unit vectors to include all the shifts in (6), selecting new lifts if necessary: each old monomial becomes one new monomial times a small scalar with the same vector, and the width bound still holds. Every term from $\Theta$ has vector in $\mathcal B$; every term from class $G$ has monomial vector within $U$ of its ray, since the unshifted dictionary correction has sup norm at most $U$ and $\mathrm w(\alpha_j^e)=(\lim_{\mathcal U}e/n)\mathrm v_j$.
+
+The true tails give
+\[
+ \omega_v(Q)\le |S|U-K\lambda.
+\]
+If $Q\ne0$, (3) implies that after collecting terms every surviving monomial times its dictionary entry has weight at most $|S|U-K\lambda+H$ at $v$. This is strictly below $-R-H$ by (7), whereas every monomial in $\mathcal B$ times a nonzero $Z_i$ has weight at least $-R-H$. Thus every term inside the ball cancels exactly in the total. If $Q=0$ all coefficients cancel exactly by independence, so the same conclusion holds. Outside the ball there are no terms from $\Theta$ and different classes have disjoint supports.
+
+For each $G$, split the expanded positive-sign partial sum $D\Delta\sum_{j\in G} F_j^{[Kn]}$ into $A_G$ from the ball and $B_G$ from outside. The preceding facts give
+\[
+ \sum_G A_G=D\Delta\Theta,\quad
+ \omega_v(B_G)\le |S|U-K\lambda+H.
+\]
+The height observation of \S{}4 gives $\bar h(A_G)\le |S|(R+H)$, and $\bar h(D\Delta)\le |S|U$. Therefore $\xi_G=A_G/(D\Delta)$ has $\bar h(\xi_G)\le B-1$. The true tails and the outside estimate imply
+\[
+ \omega_v(F_G-\xi_G)\le 2|S|U-K\lambda+H .
+\]
+By (7) this is strictly below $-A$. Thus (1) holds strictly on a set in the ultrafilter simultaneously for the finitely many classes. This contradicts the choice of bad scales and completes the proof.
+
+
+\section{7. Application to digit expansions}
+
+Replace $\xi$ by its fractional part; this does not affect irrationality, Liouville status, or the infinite fractional digit word. For $b=r,s$, let $d_{b,0},d_{b,1},\dots$ be the digits of that fractional part, numbered from zero. In the notation of Section 1 put $\alpha_b=b^{-1}$ and incorporate into the fixed polynomial labels respectively $d_{r,i}/r$ and $-d_{s,i}/s$. They are rational constant labels; their series sum to zero. Since the bases are multiplicatively independent, the two classes are separate singleton classes.
+
+If $(p_r(n)+p_s(n))/n$ were eventually bounded, both complexities would satisfy the all-large-$n$ hypothesis of the separation theorem. Each series would then be rational over $L=\mathbb Q$, contrary to $\xi$ irrational. This proves that the upper limit is infinite for every irrational.
+
+If instead the same ratio is bounded along any unbounded set $\mathcal N$, apply the single-scale assertion over $\mathbb Q$ on that set. It supplies one $B$ independent of $A$. For each $A>0$ and all sufficiently large $n\in\mathcal N$ there is a rational $u_n/v_n$ in lowest terms with $v_n\le e^{Bn}$ and $|\xi-u_n/v_n|\le e^{-An}$ (apply first to the fractional part and add back the integer part if desired). In particular the error is at most $v_n^{-A/B}$. For a fixed $A$, denominators cannot stay bounded: these approximants converge to an irrational, whereas in a fixed bounded real interval only finitely many rationals have a given upper bound on their denominators. Taking $A/B$ arbitrarily large proves Liouville approximation. Its contrapositive gives divergence of the ratio at all large scales for non-Liouville irrationals.
+
+\section{8. Limits of the argument}
+
+The sparse-scale and eventually bounded cases are not interchangeable: eventual stabilization is proved only when successive good scales are close enough. Even for a Liouville number this text does not construct two bases with a common linear-complexity subsequence, nor rule such a subsequence out. Multiplicative independence is essential for applying separation: passing from $b$ to $b^k$ groups bounded-length blocks and can preserve a linear bound. The Subspace Theorem is used in the form stated by \href{https://arxiv.org/pdf/0907.2098#page=6}{Bilu, Theorem 2.5}. The fixed-space form is extended to small coefficients inside the proof; no separate moving-target theorem is invoked.
+
+\end{document}
